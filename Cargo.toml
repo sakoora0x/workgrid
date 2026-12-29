@@ -1,0 +1,34 @@
+[package]
+name = "workgrid"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Provider-agnostic coordinator/worker job grid over newline-delimited JSON over TCP"
+repository = "https://github.com/sakoora0x/workgrid"
+keywords = ["distributed", "job-queue", "worker", "coordinator", "cli"]
+categories = ["command-line-utilities", "asynchronous"]
+readme = "README.md"
+
+[lib]
+name = "workgrid"
+path = "src/lib.rs"
+
+[[bin]]
+name = "workgrid"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+elided_lifetimes_in_paths = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
